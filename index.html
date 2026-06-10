@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 FIFA World Cup 2026 - তুমি কোন Team Supporter? 😂</title>
+    <style>
+        :root {
+            --grass-dark: #1a5c2a;
+            --grass-mid: #2d8a4e;
+            --grass-light: #3da55d;
+            --gold: #f0c040;
+            --gold-dark: #c49a20;
+            --white: #fefefe;
+            --card-bg: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-mid: #333;
+            --red-accent: #e63946;
+            --blue-fb: #1877f2;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Noto Sans Bengali', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0d3b1e;
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(60, 170, 90, 0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 100%, rgba(30, 100, 50, 0.4) 0%, transparent 50%),
+                linear-gradient(180deg, #0f4522 0%, #0a3018 30%, #0d3b1e 60%, #0b2d16 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 3px,
+                    rgba(255, 255, 255, 0.008) 3px,
+                    rgba(255, 255, 255, 0.008) 6px),
+                repeating-linear-gradient(90deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(255, 255, 255, 0.015) 40px,
+                    rgba(255, 255, 255, 0.015) 42px);
+            opacity: 0.6;
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 20px;
+            animation: floatUp 8s linear infinite;
+            opacity: 0.15;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.2;
+            }
+            90% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 560px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: var(--shadow), 0 0 0 4px rgba(240, 192, 64, 0.4), 0 0 60px rgba(240, 192, 64, 0.15);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1b5e20, #0d3b1e);
+            padding: 20px 16px 16px;
+            text-align: center;
+            position: relative;
+            border-bottom: 3px solid var(--gold);
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 24px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(240, 192, 64, 0.5);
+            z-index: 2;
+        }
+        .header .trophy-icon {
+            font-size: 50px;
+            display: block;
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-18px);
+            }
+            50% {
+                transform: translateY(0);
+            }
+            70% {
+                transform: translateY(-8px);
+            }
+            85% {
+                transform: translateY(0);
+            }
+        }
+        .header h1 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 6px 0 2px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+        }
+        .header .subtitle {
+            color: #ffdd80;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 20px 14px 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1b5e20;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .section-title span {
+            font-size: 1.3rem;
+        }
+
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 10px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            border: 2px solid #d0d0d0;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s;
+            background: #f9fafb;
+        }
+        .search-input:focus {
+            border-color: #2d8a4e;
+            box-shadow: 0 0 0 4px rgba(45, 138, 78, 0.1);
+            background: #fff;
+        }
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+            color: #999;
+            pointer-events: none;
+        }
+
+        .team-grid-container {
+            max-height: 280px;
+            overflow-y: auto;
+            border-radius: var(--radius-sm);
+            background: #f5f7f5;
+            padding: 8px;
+            margin-bottom: 12px;
+            border: 2px solid #e8ece8;
+            scroll-behavior: smooth;
+        }
+        .team-grid-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .team-grid-container::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 10px;
+        }
+        .team-grid-container::-webkit-scrollbar-thumb {
+            background: #c0c8c0;
+            border-radius: 10px;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+        @media (max-width: 420px) {
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .team-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 4px;
+            background: #fff;
+            border: 2px solid #e0e5e0;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            min-height: 70px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .team-card:hover {
+            border-color: #2d8a4e;
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+            background: #f0faf3;
+        }
+        .team-card:active {
+            transform: scale(0.95);
+        }
+        .team-card.selected {
+            border-color: var(--gold-dark) !important;
+            background: linear-gradient(135deg, #fffef5, #fff9e0) !important;
+            box-shadow: 0 0 0 4px rgba(240, 192, 64, 0.3) !important;
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 4px rgba(240, 192, 64, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(240, 192, 64, 0.08);
+            }
+        }
+        .team-card .flag {
+            font-size: 1.6rem;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+        .team-card .team-name {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+        .team-card .confed {
+            font-size: 0.55rem;
+            color: #999;
+            font-weight: 400;
+        }
+
+        .selected-display {
+            text-align: center;
+            padding: 10px;
+            background: #fffef5;
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            border: 2px dashed #e0d5a0;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 700;
+            color: #5c4a10;
+            transition: all 0.3s;
+        }
+        .selected-display.active {
+            border-style: solid;
+            border-color: var(--gold-dark);
+            background: linear-gradient(135deg, #fffef5, #fff9e0);
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+        .selected-display .big-flag {
+            font-size: 2rem;
+        }
+
+        .play-btn-wrapper {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .play-btn {
+            display: inline-block;
+            padding: 14px 50px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            font-family: inherit;
+            color: #1b5e20;
+            background: linear-gradient(180deg, #ffdd60, #f0b830);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(200, 150, 30, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            transition: all 0.25s;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        .play-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(200, 150, 30, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            background: linear-gradient(180deg, #ffe880, #f5c040);
+        }
+        .play-btn:active:not(:disabled) {
+            transform: translateY(0) scale(0.96);
+            box-shadow: 0 4px 12px rgba(200, 150, 30, 0.3);
+        }
+        .play-btn:disabled {
+            background: #c0c0c0 !important;
+            color: #888 !important;
+            cursor: not-allowed;
+            box-shadow: none !important;
+            transform: none !important;
+        }
+        .play-btn .btn-icon {
+            margin-right: 6px;
+        }
+
+        .play-counter {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .play-counter .remaining {
+            color: #e63946;
+            font-weight: 700;
+        }
+
+        .result-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .result-overlay.show {
+            display: flex;
+        }
+        .result-card {
+            background: #fff;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 480px;
+            padding: 24px 18px 18px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 4px solid var(--gold);
+            overflow: hidden;
+        }
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .result-card.winner {
+            border-color: #ffd700;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 80px rgba(255, 215, 0, 0.5);
+        }
+        .result-card .result-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .badge-champion {
+            background: #ffd700;
+            color: #5c3d00;
+        }
+        .badge-runner {
+            background: #c0c0c0;
+            color: #333;
+        }
+        .badge-semi {
+            background: #cd7f32;
+            color: #fff;
+        }
+        .badge-quarter {
+            background: #6c5ce7;
+            color: #fff;
+        }
+        .badge-ro16 {
+            background: #0984e3;
+            color: #fff;
+        }
+        .badge-group {
+            background: #636e72;
+            color: #fff;
+        }
+        .badge-bottom {
+            background: #d63031;
+            color: #fff;
+        }
+
+        .result-card .result-flag {
+            font-size: 4rem;
+            display: block;
+            margin: 8px 0;
+        }
+        .result-card .result-team-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #1b5e20;
+            margin: 4px 0;
+        }
+        .result-card .result-position {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #444;
+            margin: 6px 0;
+        }
+        .result-card .funny-title {
+            display: inline-block;
+            background: #fff3cd;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #7a5d00;
+            margin: 8px 0;
+            border: 1px dashed #e0c060;
+        }
+        .result-card .roast-comment {
+            background: #f8f9fa;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: #444;
+            margin: 10px 0;
+            border-left: 4px solid #e63946;
+            font-weight: 500;
+            line-height: 1.5;
+            text-align: left;
+        }
+        .result-card .roast-comment.roast-champion {
+            border-left-color: #ffd700;
+            background: #fffef5;
+        }
+        .result-card .opponent-info {
+            font-weight: 600;
+            color: #c0392b;
+            font-size: 0.9rem;
+            margin: 4px 0;
+        }
+        .result-card .share-prompt {
+            font-size: 0.8rem;
+            color: #888;
+            margin: 8px 0 4px;
+            font-style: italic;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 12px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-fb {
+            background: #1877f2;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(24, 119, 242, 0.35);
+        }
+        .btn-fb:hover {
+            background: #1565d0;
+            transform: translateY(-2px);
+        }
+        .btn-close {
+            background: #eee;
+            color: #555;
+        }
+        .btn-close:hover {
+            background: #ddd;
+        }
+        .btn-screenshot {
+            background: #25d366;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+        }
+        .btn-screenshot:hover {
+            background: #1fb855;
+            transform: translateY(-2px);
+        }
+
+        .confetti-piece {
+            position: fixed;
+            z-index: 200;
+            pointer-events: none;
+            animation: confettiFall 3s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-120vh) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(720deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4px;
+            }
+            .team-card {
+                padding: 8px 2px;
+                min-height: 58px;
+            }
+            .team-card .flag {
+                font-size: 1.2rem;
+            }
+            .team-card .team-name {
+                font-size: 0.6rem;
+            }
+            .result-card {
+                padding: 16px 12px 12px;
+            }
+            .result-card .result-flag {
+                font-size: 3rem;
+            }
+            .play-btn {
+                padding: 12px 36px;
+                font-size: 1rem;
+            }
+        }
+
+        .warning-shake {
+            animation: shake 0.5s ease;
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-8px);
+            }
+            50% {
+                transform: translateX(8px);
+            }
+            75% {
+                transform: translateX(-5px);
+            }
+        }
+
+        .team-card.highlight-match {
+            border-color: #4caf50 !important;
+            background: #e8f5e9 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-container"></div>
+
+    <div class="main-container" id="mainContainer">
+        <div class="header">
+            <span class="trophy-icon">🏆</span>
+            <h1>FIFA World Cup 2026</h1>
+            <p class="subtitle">🇧🇩 তুমি কোন Team Supporter? 😂</p>
+        </div>
+
+        <div class="content">
+            <div class="section-title">
+                <span>⚽</span> ৪৮ টি Team থেকে তোমার team বাছাই করো <span>⚽</span>
+            </div>
+
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Team খুঁজুন... (যেমন: Brazil, Argentina, বাংলাদেশের মতো)">
+            </div>
+
+            <div class="team-grid-container" id="teamGridContainer">
+                <div class="team-grid" id="teamGrid">
+                </div>
+            </div>
+
+            <div class="selected-display" id="selectedDisplay">
+                ⬆️ উপরে থেকে তোমার পছন্দের Team select করো
+            </div>
+
+            <div class="play-counter" id="playCounter">
+                🎮 আজকের খেলা বাকি: <span class="remaining" id="remainingPlays">2</span> বার
+            </div>
+
+            <div class="play-btn-wrapper">
+                <button class="play-btn" id="playBtn" disabled>
+                    <span class="btn-icon">🎯</span> PLAY NOW
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-overlay" id="resultOverlay">
+        <div class="result-card" id="resultCard">
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== 48 TEAMS ====================
+            const teams = [
+                { name: 'Japan', flag: '🇯🇵', confed: 'AFC' },
+                { name: 'South Korea', flag: '🇰🇷', confed: 'AFC' },
+                { name: 'Iran', flag: '🇮🇷', confed: 'AFC' },
+                { name: 'Saudi Arabia', flag: '🇸🇦', confed: 'AFC' },
+                { name: 'Australia', flag: '🇦🇺', confed: 'AFC' },
+                { name: 'Qatar', flag: '🇶🇦', confed: 'AFC' },
+                { name: 'UAE', flag: '🇦🇪', confed: 'AFC' },
+                { name: 'China', flag: '🇨🇳', confed: 'AFC' },
+                { name: 'Morocco', flag: '🇲🇦', confed: 'CAF' },
+                { name: 'Senegal', flag: '🇸🇳', confed: 'CAF' },
+                { name: 'Tunisia', flag: '🇹🇳', confed: 'CAF' },
+                { name: 'Egypt', flag: '🇪🇬', confed: 'CAF' },
+                { name: 'Nigeria', flag: '🇳🇬', confed: 'CAF' },
+                { name: 'Cameroon', flag: '🇨🇲', confed: 'CAF' },
+                { name: 'Ghana', flag: '🇬🇭', confed: 'CAF' },
+                { name: 'Ivory Coast', flag: '🇨🇮', confed: 'CAF' },
+                { name: 'Algeria', flag: '🇩🇿', confed: 'CAF' },
+                { name: 'USA', flag: '🇺🇸', confed: 'CONCACAF' },
+                { name: 'Canada', flag: '🇨🇦', confed: 'CONCACAF' },
+                { name: 'Mexico', flag: '🇲🇽', confed: 'CONCACAF' },
+                { name: 'Costa Rica', flag: '🇨🇷', confed: 'CONCACAF' },
+                { name: 'Panama', flag: '🇵🇦', confed: 'CONCACAF' },
+                { name: 'Jamaica', flag: '🇯🇲', confed: 'CONCACAF' },
+                { name: 'Argentina', flag: '🇦🇷', confed: 'CONMEBOL' },
+                { name: 'Brazil', flag: '🇧🇷', confed: 'CONMEBOL' },
+                { name: 'Uruguay', flag: '🇺🇾', confed: 'CONMEBOL' },
+                { name: 'Colombia', flag: '🇨🇴', confed: 'CONMEBOL' },
+                { name: 'Peru', flag: '🇵🇪', confed: 'CONMEBOL' },
+                { name: 'Chile', flag: '🇨🇱', confed: 'CONMEBOL' },
+                { name: 'New Zealand', flag: '🇳🇿', confed: 'OFC' },
+                { name: 'France', flag: '🇫🇷', confed: 'UEFA' },
+                { name: 'Spain', flag: '🇪🇸', confed: 'UEFA' },
+                { name: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', confed: 'UEFA' },
+                { name: 'Germany', flag: '🇩🇪', confed: 'UEFA' },
+                { name: 'Italy', flag: '🇮🇹', confed: 'UEFA' },
+                { name: 'Portugal', flag: '🇵🇹', confed: 'UEFA' },
+                { name: 'Netherlands', flag: '🇳🇱', confed: 'UEFA' },
+                { name: 'Belgium', flag: '🇧🇪', confed: 'UEFA' },
+                { name: 'Croatia', flag: '🇭🇷', confed: 'UEFA' },
+                { name: 'Denmark', flag: '🇩🇰', confed: 'UEFA' },
+                { name: 'Switzerland', flag: '🇨🇭', confed: 'UEFA' },
+                { name: 'Serbia', flag: '🇷🇸', confed: 'UEFA' },
+                { name: 'Poland', flag: '🇵🇱', confed: 'UEFA' },
+                { name: 'Sweden', flag: '🇸🇪', confed: 'UEFA' },
+                { name: 'Norway', flag: '🇳🇴', confed: 'UEFA' },
+                { name: 'Turkey', flag: '🇹🇷', confed: 'UEFA' },
+                { name: 'Ecuador', flag: '🇪🇨', confed: 'CONMEBOL' },
+                { name: 'Paraguay', flag: '🇵🇾', confed: 'CONMEBOL' },
+            ];
+
+            // ==================== HIDDEN POWER 6 TEAMS (Only these can reach FINAL) ====================
+            const powerTeams = ['Argentina', 'Brazil', 'France', 'Germany', 'Portugal', 'Spain'];
+
+            function isPowerTeam(teamName) {
+                return powerTeams.includes(teamName);
+            }
+
+            // ==================== 48 UNIQUE TEAM-SPECIFIC ROAST COMMENTS ====================
+            const teamRoasts = {
+                'Japan': 'সামুরাই স্পিরিটেও গ্রুপ স্টেজ পার হয়নি! অ্যানিমের মতো শেষ মিনিটের জাদু কাজে লাগেনি! 🇯🇵😭',
+                'South Korea': 'সন হিউং মিন একা কী করবে? বাকি ১০ জন তো দর্শক হয়ে মাঠে দাঁড়িয়েছিল! 🇰🇷👀',
+                'Iran': 'তোমার টিমের ডিফেন্স এত শক্ত যে গোল করতে ভুলেই গিয়েছিল! ইরান মানেই ০-০ ড্র! 🇮🇷🛡️',
+                'Saudi Arabia': 'তেলের টাকায় খেলোয়াড় কেনা যায়, কিন্তু গোল করা যায় না! আরবের ঘোড়া ছুটলো না! 🇸🇦🐪',
+                'Australia': 'ক্যাঙ্গারুর মতো লাফিয়ে লাফিয়ে খেলে আর কী হবে? গ্রুপ স্টেজই শেষ স্টেশন! 🇦🇺🦘',
+                'Qatar': 'বিশ্বকাপ আয়োজন করেছো, কিন্তু নিজেরাই তো খেলতে পারো না! স্টেডিয়ামই শুধু তোমাদের! 🇶🇦🏟️',
+                'UAE': 'দুবাইয়ের বুর্জ খলিফার মতো স্বপ্নটা উঁচু ছিল, কিন্তু পারফরম্যান্স মরুভূমির বালি! 🇦🇪🏜️',
+                'China': '১.৪ বিলিয়ন মানুষ অথচ ১১ জন ভালো ফুটবলার নেই! পিং পং নিয়েই থাকো! 🇨🇳🏓',
+                'Morocco': 'গতবারের সেমিফাইনালিস্ট! এ বছর? ইতিহাস শুধু স্মৃতিতেই ভালো লাগে! 🇲🇦📜',
+                'Senegal': 'মানের সেনেগাল? না, হারার সেনেগাল! সাদিও মানেও পারলো না বাঁচাতে! 🇸🇳💔',
+                'Tunisia': 'তিউনিসিয়ার সমুদ্র সৈকত সুন্দর, কিন্তু ফুটবল? সৈকতের বালুর মতোই ধসে গেলো! 🇹🇳🏖️',
+                'Egypt': 'মোহাম্মদ সালাহ একা দল টানতে পারে না! পিরামিডের মতো চুপচাপ বিদায়! 🇪🇬🔺',
+                'Nigeria': 'সুপার ঈগল উড়তে গিয়ে ডানা ভেঙে পড়লো! জার্সিটাই শুধু সুপার ছিল! 🇳🇬🦅',
+                'Cameroon': 'অদম্য সিংহ? এ তো ঘরের বিড়াল হয়ে গেলো! ইটো-র পর আর কেউ নেই! 🇨🇲🐱',
+                'Ghana': 'ব্ল্যাক স্টারস! তারা তো আকাশে, তোমরা তো মাটিতেই আটকে গেলে! 🇬🇭⭐',
+                'Ivory Coast': 'হাতির দাঁতের মতো দামি খেলোয়াড়, কিন্তু পারফরম্যান্স হাতির পায়ের তলায়! 🇨🇮🐘',
+                'Algeria': 'মরুভূমির শিয়াল! ধূর্ত তো অনেক, কিন্তু গোল করার ধুর্তামি ভুলে গিয়েছিলে! 🇩🇿🦊',
+                'USA': 'আমেরিকার মতো বড় স্বপ্ন, কিন্তু ফুটবলে এখনো ছোট! বাস্কেটবলই ভালো খেলো! 🇺🇸🏀',
+                'Canada': 'আইস হকি তে ভালো, ফুটবলে বরফের মতো গলে গেলে! জনাথন ডেভিড একা কী করবে! 🇨🇦❄️',
+                'Mexico': 'সবসময় রাউন্ড অফ ১৬-এর রাজা! এরপর আর দরজা খোলে না! অভিশাপ চলছেই! 🇲🇽🚪',
+                'Costa Rica': 'কোস্টারিকা! ছোট দেশ, বড় হারার গল্প! ২০১৪ এর রূপকথা আর ফিরবে না! 🇨🇷📖',
+                'Panama': 'পানামা খালের মতো পারফরম্যান্স - মাঝপথেই আটকে গেলো! 🇵🇦🚢',
+                'Jamaica': 'বব মার্লে-র গান শুনে শুনে খেললে বিশ্বকাপ জেতা যায় না! 🇯🇲🎵',
+                'Argentina': 'মেসি-র দেশ! কিন্তু মেসি তো অবসরে! এখন কে বাঁচাবে? আকাশে তারা দেখো! 🇦🇷⭐',
+                'Brazil': 'পাঁচবারের চ্যাম্পিয়ন! কিন্তু এখন? সেলেসাও মানেই শুধু নস্টালজিয়া! 🇧🇷📉',
+                'Uruguay': 'সুয়ারেজ কামড় দিয়েও বাঁচাতে পারলো না! উরুগুয়ে এখন শুধু স্মৃতির জাদুঘর! 🇺🇾🦷',
+                'Colombia': 'হামেস রদ্রিগেজের সেই গোলটা এখনো দেখাও? নতুন কিছু নেই তো! 🇨🇴🎬',
+                'Peru': 'পেরু! আন্দিজ পর্বতের মতো উঁচু আশা, কিন্তু গ্রুপেই শেষ! 🇵🇪⛰️',
+                'Chile': 'সানচেজ-ভিদালের চিলি এখন বুড়োদের হোম! নতুন রক্ত কই? 🇨🇱🧓',
+                'New Zealand': 'অল ব্ল্যাকস রাগবি দল আসেনি! ফুটবলটা অন্য খেলা ভাই! 🇳🇿🏉',
+                'France': 'এমবাপের গতি আছে, কিন্তু দলের বাকিরা কচ্ছপ! চ্যাম্পিয়ন হতে গতি লাগে! 🇫🇷🐢',
+                'Spain': 'টিকি-টাকা! ১০০০ পাস দিয়ে গোল ০! পাস দিয়েই বিশ্বকাপ জেতা যায় না! 🇪🇸🔄',
+                'England': 'ইটস কামিং হোম! কবে? ১৯৬৬ থেকে বলে আসছো! আর কত দিন? 🏴󠁧󠁢󠁥󠁮󠁧󠁿🏠',
+                'Germany': 'জার্মান মেশিনে মরিচা ধরেছে! প্যানজার ট্যাংক এখন সাইকেল! 🇩🇪🚲',
+                'Italy': 'চারবারের চ্যাম্পিয়ন, কিন্তু ২০২৬ এও খেলবে তো? পাস্তা খেয়ে শক্তি জোগাড় করো! 🇮🇹🍝',
+                'Portugal': 'রোনালদো নেই! এখন পর্তুগাল মানেই সিউইউইং ছাড়া দল! 🇵🇹😿',
+                'Netherlands': 'অরেঞ্জ আর্মি! কমলা রঙটা সুন্দর, কিন্তু ট্রফিটা সোনালি হয়! 🇳🇱🍊',
+                'Belgium': 'গোল্ডেন জেনারেশন! সোনা তো দূরে, ব্রোঞ্জও জোটেনি! 🇧🇪🪙',
+                'Croatia': 'মডরিচ বৃদ্ধ হয়েও খেলছেন! তরুণরা কি শুধু দর্শক? 🇭🇷🧓',
+                'Denmark': 'এরিকসেন বেঁচে ফিরেছেন, কিন্তু ডেনমার্কের ফুটবল এখনো কোমায়! 🇩🇰💤',
+                'Switzerland': 'সুইস ব্যাংকের মতো নিরাপদ খেলা, কিন্তু গোল করার ঝুঁকি নেয় না! 🇨🇭🏦',
+                'Serbia': 'সার্বিয়া! ভালো খেলোয়াড় আছে, কিন্তু দলগত খেলা নামের কোনো জিনিস নেই! 🇷🇸🧩',
+                'Poland': 'লেভানডভস্কি একা স্ট্রাইকার, বাকিরা শুধু বল পাস দেওয়ার মেশিন! 🇵🇱🤖',
+                'Sweden': 'ইব্রাহিমোভিচ অবসরে! এখন সুইডেন মানেই IKEA-র মতো flat-pack ফুটবল! 🇸🇪📦',
+                'Norway': 'হ্যালান্ড গোল মেশিন! কিন্তু বিশ্বকাপে খেলতেই পারো না! 🇳🇴😭',
+                'Turkey': 'তুর্কি ফুটবল মানে drama! মাঠে লড়াইয়ের চেয়ে বাইরের লড়াই বেশি! 🇹🇷🎭',
+                'Ecuador': 'উচ্চতায় খেলো, কিন্তু বিশ্বকাপের উচ্চতায় পৌঁছাতে পারো না! 🇪🇨🏔️',
+                'Paraguay': 'প্যারাগুয়ে! চাকোর মতো শুকনো ফুটবল, গোল তো দূরের কথা! 🇵🇾🏜️',
+            };
+
+            // ==================== FUNNY TITLES ====================
+            const funnyTitles = [
+                'গ্রামের হিরো 😎',
+                'পাড়ার গোয়েন্দা 🕵️',
+                'রাত ৩টার দার্শনিক 🤔',
+                'ফ্রি খাওয়ার এক্সপার্ট 🍔',
+                'চায়ের কাপে ঝড় তোলা 🌪️',
+                'Facebook এর ফুটবল বিশারদ 📱',
+                'সোফা কোচ 🛋️',
+                'পাড়ার মেসি 🐐',
+                'গুগল জ্ঞানী 📚',
+                'টিভির সামনে ম্যানেজার 📺',
+                'ভবিষ্যদ্বক্তা দাদা 🔮',
+                'পাড়ার ক্রিস্টিয়ানো 🐏',
+                'ঘুমের মধ্যে কোচ 🛌',
+                'শূন্য থেকে বিশেষজ্ঞ 🎈',
+                'চিপসের বাদশা 🍟',
+            ];
+
+            // ==================== STATE ====================
+            let selectedTeam = null;
+            let playCountToday = 0;
+            const MAX_PLAYS = 2;
+            const STORAGE_KEY_PLAYS = 'wc2026_playCount_v4';
+            const STORAGE_KEY_DATE = 'wc2026_playDate_v4';
+
+            // ==================== DOM REFS ====================
+            const teamGrid = document.getElementById('teamGrid');
+            const searchInput = document.getElementById('searchInput');
+            const selectedDisplay = document.getElementById('selectedDisplay');
+            const playBtn = document.getElementById('playBtn');
+            const remainingPlaysSpan = document.getElementById('remainingPlays');
+            const resultOverlay = document.getElementById('resultOverlay');
+            const resultCard = document.getElementById('resultCard');
+            const playCounterDiv = document.getElementById('playCounter');
+
+            // ==================== INIT PLAY COUNT ====================
+            function initPlayCount() {
+                const today = new Date().toDateString();
+                const storedDate = localStorage.getItem(STORAGE_KEY_DATE);
+                if (storedDate !== today) {
+                    playCountToday = 0;
+                    localStorage.setItem(STORAGE_KEY_PLAYS, '0');
+                    localStorage.setItem(STORAGE_KEY_DATE, today);
+                } else {
+                    const stored = parseInt(localStorage.getItem(STORAGE_KEY_PLAYS) || '0');
+                    playCountToday = isNaN(stored) ? 0 : Math.min(stored, MAX_PLAYS);
+                }
+                updatePlayCounterUI();
+            }
+
+            function updatePlayCounterUI() {
+                const remaining = MAX_PLAYS - playCountToday;
+                remainingPlaysSpan.textContent = remaining;
+                if (remaining <= 0) {
+                    playBtn.disabled = true;
+                    playBtn.innerHTML = '<span class="btn-icon">🚫</span> আজকের খেলা শেষ!';
+                    playCounterDiv.innerHTML =
+                        '🎮 আজকের <strong>২ টি খেলা শেষ!</strong> আবার কালকে আসুন! 🌅';
+                } else {
+                    playBtn.disabled = !selectedTeam;
+                    if (selectedTeam) {
+                        playBtn.innerHTML = '<span class="btn-icon">🎯</span> PLAY NOW';
+                    } else {
+                        playBtn.innerHTML = '<span class="btn-icon">⬆️</span> আগে Team Select করো';
+                    }
+                    playCounterDiv.innerHTML =
+                        '🎮 আজকের খেলা বাকি: <span class="remaining">' + remaining + '</span> বার';
+                }
+            }
+
+            function incrementPlayCount() {
+                playCountToday++;
+                localStorage.setItem(STORAGE_KEY_PLAYS, playCountToday.toString());
+                localStorage.setItem(STORAGE_KEY_DATE, new Date().toDateString());
+                updatePlayCounterUI();
+            }
+
+            // ==================== RENDER TEAM GRID (NO POWER VISUALS) ====================
+            function renderTeams(filterText = '') {
+                teamGrid.innerHTML = '';
+                const filter = filterText.toLowerCase().trim();
+
+                const filteredTeams = teams.filter(t => {
+                    if (!filter) return true;
+                    return t.name.toLowerCase().includes(filter) ||
+                        t.confed.toLowerCase().includes(filter) ||
+                        t.flag.includes(filter);
+                });
+
+                if (filteredTeams.length === 0) {
+                    teamGrid.innerHTML =
+                        '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#999;">😕 কোনো Team পাওয়া যায়নি</div>';
+                }
+
+                filteredTeams.forEach((team, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'team-card';
+                    if (selectedTeam && selectedTeam.name === team.name && selectedTeam.confed === team.confed) {
+                        card.classList.add('selected');
+                    }
+                    if (filter && team.name.toLowerCase().includes(filter)) {
+                        card.classList.add('highlight-match');
+                    }
+                    card.innerHTML = `
+                        <span class="flag">${team.flag}</span>
+                        <span class="team-name">${team.name}</span>
+                        <span class="confed">${team.confed}</span>
+                    `;
+                    card.addEventListener('click', () => selectTeam(team, card));
+                    card.setAttribute('data-team-index', teams.indexOf(team));
+                    teamGrid.appendChild(card);
+                });
+
+                if (filter && filteredTeams.length > 0) {
+                    const firstMatch = teamGrid.querySelector('.highlight-match');
+                    if (firstMatch) {
+                        firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            }
+
+            function selectTeam(team, cardElement) {
+                selectedTeam = team;
+                document.querySelectorAll('.team-card').forEach(c => c.classList.remove('selected'));
+                if (cardElement) {
+                    cardElement.classList.add('selected');
+                } else {
+                    const allCards = document.querySelectorAll('.team-card');
+                    allCards.forEach(c => {
+                        const idx = parseInt(c.getAttribute('data-team-index'));
+                        if (idx >= 0 && teams[idx].name === team.name && teams[idx].confed === team.confed) {
+                            c.classList.add('selected');
+                        }
+                    });
+                }
+                selectedDisplay.classList.add('active');
+                selectedDisplay.innerHTML = `
+                    <span class="big-flag">${team.flag}</span>
+                    <span>${team.name}</span> <small style="color:#888;">(${team.confed})</small>
+                    <span style="font-size:0.8rem;">✅ Selected!</span>
+                `;
+                updatePlayCounterUI();
+                selectedDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // ==================== RANDOM POSITION (HIDDEN POWER RULE) ====================
+            function getRandomPosition(team) {
+                const roll = Math.random();
+                if (isPowerTeam(team.name)) {
+                    if (roll < 0.10) return 1;
+                    if (roll < 0.22) return 2;
+                    if (roll < 0.38) return Math.random() < 0.5 ? 3 : 4;
+                    if (roll < 0.60) return Math.floor(Math.random() * 4) + 5;
+                    if (roll < 0.80) return Math.floor(Math.random() * 8) + 9;
+                    return Math.floor(Math.random() * 16) + 17;
+                } else {
+                    if (roll < 0.04) return Math.random() < 0.5 ? 3 : 4;
+                    if (roll < 0.14) return Math.floor(Math.random() * 4) + 5;
+                    if (roll < 0.30) return Math.floor(Math.random() * 8) + 9;
+                    if (roll < 0.60) return Math.floor(Math.random() * 16) + 17;
+                    return Math.floor(Math.random() * 16) + 33;
+                }
+            }
+
+            function getPositionLabel(position) {
+                if (position === 1) return { text: '🏆 CHAMPION! বিশ্বচ্যাম্পিয়ন! 🏆', cls: 'badge-champion' };
+                if (position === 2) return { text: '🥈 RUNNER-UP! রানার-আপ!', cls: 'badge-runner' };
+                if (position <= 4) return { text: '🔥 SEMI-FINALIST! সেমিফাইনালিস্ট!', cls: 'badge-semi' };
+                if (position <= 8) return { text: '⚡ QUARTER-FINALIST! কোয়ার্টার ফাইনালিস্ট!', cls: 'badge-quarter' };
+                if (position <= 16) return { text: '🎯 ROUND OF 16! রাউন্ড অফ ১৬!', cls: 'badge-ro16' };
+                if (position <= 32) return { text: '📦 GROUP STAGE EXIT! গ্রুপ স্টেজ বিদায়!', cls: 'badge-group' };
+                return { text: '💀 BOTTOM DWELLER! একদম তলানিতে!', cls: 'badge-bottom' };
+            }
+
+            function getRoast(team, position) {
+                if (position === 1) {
+                    // Special champion roasts for Argentina and Brazil
+                    if (team.name === 'Argentina') {
+                        return 'আর্জেন্টিনা চ্যাম্পিয়ন! 😱 মেসি তো নেই, তবুও জিতলো? ডিএনএ-তে ফুটবল মনে হচ্ছে! কিন্তু বাস্তবে তুমি এখনো চা খেতে খেতে স্বপ্ন দেখো! ☕🇦🇷';
+                    }
+                    if (team.name === 'Brazil') {
+                        return 'ব্রাজিল আবার চ্যাম্পিয়ন! 🏆 পাঁচটা তো ছিলোই, ষষ্ঠটা নিয়ে পেলের আত্মা নাচছে! তুমি কি সাম্বা করতে করতে স্ক্রিনশট নিচ্ছো? 💃🇧🇷';
+                    }
+                    // Generic champion roasts for other teams
+                    const championRoasts = [
+                        'বিশ্বকাপ তোমার টিমের! কিন্তু বাস্তবে তুমি এখনো পাড়ার মাঠে বসে আছো! 🏆😂',
+                        'চ্যাম্পিয়ন! এখন পাড়ার সবাইকে বলো তুমি আগে থেকেই জানতে! 😎🏆',
+                        'ওয়াও! তোমার টিম বিশ্বসেরা! এখন রাস্তায় নেমে মিছিল করো! 🥳🏆',
+                        'তোমার টিম চ্যাম্পিয়ন! স্বপ্ন সত্যি হলো... অন্তত এই গেমে তো! 🤯🏆',
+                    ];
+                    return championRoasts[Math.floor(Math.random() * championRoasts.length)];
+                }
+                if (position === 2) {
+                    const runnerRoasts = [
+                        'ফাইনালে উঠেও হারলো! কান্না পাচ্ছে? চোখ মুছো, আবার চেষ্টা করো! 😢🥈',
+                        'এত কাছে এসেও... এখন শুধু "আমরা ফাইনাল খেলেছি" বলে ঘুরো! 🥈💔',
+                        'রানার-আপ! মানে তুমি প্রথম হারার ট্রফি জিতেছো! 🫠🥈',
+                    ];
+                    return runnerRoasts[Math.floor(Math.random() * runnerRoasts.length)];
+                }
+                return teamRoasts[team.name] || 'তোমার টিমের পারফরম্যান্স এতটাই বাজে যে ভাষায় প্রকাশ করা যায় না! 💀😂';
+            }
+
+            function getRandomOpponentFromPower(excludeTeam) {
+                const others = powerTeams.filter(name => name !== excludeTeam.name);
+                const chosenName = others[Math.floor(Math.random() * others.length)];
+                return teams.find(t => t.name === chosenName) || teams.find(t => isPowerTeam(t.name) && t.name !== excludeTeam.name);
+            }
+
+            // ==================== PLAY LOGIC (NO RULE REVEAL) ====================
+            function play() {
+                if (!selectedTeam) {
+                    playBtn.classList.add('warning-shake');
+                    setTimeout(() => playBtn.classList.remove('warning-shake'), 500);
+                    return;
+                }
+                if (playCountToday >= MAX_PLAYS) {
+                    alert('আজকের ২ টি খেলা শেষ! 😅 আবার কালকে আসুন!');
+                    return;
+                }
+
+                const position = getRandomPosition(selectedTeam);
+                const positionLabel = getPositionLabel(position);
+                const roast = getRoast(selectedTeam, position);
+                const funnyTitle = funnyTitles[Math.floor(Math.random() * funnyTitles.length)];
+                let opponentInfo = '';
+                let opponentTeam = null;
+
+                if (position === 2 && isPowerTeam(selectedTeam.name)) {
+                    opponentTeam = getRandomOpponentFromPower(selectedTeam);
+                    opponentInfo = `😭 ফাইনালে হেরেছে <strong>${opponentTeam.flag} ${opponentTeam.name}</strong> এর কাছে!`;
+                } else if (position === 1) {
+                    opponentInfo = '🎉 কাউকে পরোয়া নেই! তোমার টিম সবার উপরে! 🏆';
+                } else if (position <= 4 && isPowerTeam(selectedTeam.name)) {
+                    opponentTeam = getRandomOpponentFromPower(selectedTeam);
+                    opponentInfo = `সেমিফাইনালে ছিটকে দিয়েছে <strong>${opponentTeam.flag} ${opponentTeam.name}</strong>!`;
+                } else if (position <= 4 && !isPowerTeam(selectedTeam.name)) {
+                    opponentTeam = getRandomOpponentFromPower({ name: '', confed: '' });
+                    if (opponentTeam && opponentTeam.name === selectedTeam.name) {
+                        opponentTeam = getRandomOpponentFromPower(selectedTeam);
+                    }
+                    opponentInfo = `সেমিফাইনালের স্বপ্ন ভেঙেছে <strong>${opponentTeam ? opponentTeam.flag : '⭐'} ${opponentTeam ? opponentTeam.name : 'একটি শক্তিশালী দল'}</strong>!`;
+                }
+
+                const isWinner = position === 1;
+                const roastClass = isWinner ? 'roast-champion' : '';
+
+                resultCard.className = 'result-card' + (isWinner ? ' winner' : '');
+                resultCard.innerHTML = `
+                    <span class="result-badge ${positionLabel.cls}">${positionLabel.text}</span>
+                    <span class="result-flag">${selectedTeam.flag}</span>
+                    <div class="result-team-name">${selectedTeam.name}</div>
+                    <div class="result-position">
+                        📊 Position: <strong>${position}</strong> out of 48 teams
+                    </div>
+                    ${opponentInfo ? `<div class="opponent-info">${opponentInfo}</div>` : ''}
+                    <div class="funny-title">${funnyTitle}</div>
+                    <div class="roast-comment ${roastClass}">
+                        🗣️ <em>"${roast}"</em>
+                    </div>
+                    <div class="share-prompt">
+                        📸 Screenshot করে Facebook-এ শেয়ার করো! বন্ধুদের roast করো! 😂
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn btn-fb" onclick="shareOnFacebook()">
+                            📤 Facebook-এ Share
+                        </button>
+                        <button class="btn btn-screenshot" onclick="promptScreenshot()">
+                            📸 Screenshot
+                        </button>
+                        <button class="btn btn-close" onclick="closeResult()">
+                            ✕ Close
+                        </button>
+                    </div>
+                `;
+
+                resultOverlay.classList.add('show');
+                incrementPlayCount();
+
+                if (isWinner) {
+                    spawnConfetti();
+                }
+
+                if (playCountToday >= MAX_PLAYS) {
+                    updatePlayCounterUI();
+                }
+            }
+
+            function closeResult() {
+                resultOverlay.classList.remove('show');
+                document.querySelectorAll('.confetti-piece').forEach(el => el.remove());
+                updatePlayCounterUI();
+            }
+
+            // ==================== CONFETTI ====================
+            function spawnConfetti() {
+                const colors = ['#ffd700', '#ff6b6b', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd',
+                    '#00d2d3', '#feca57', '#ff9f43', '#ee5a24', '#0abde3', '#10ac84'
+                ];
+                const shapes = ['●', '■', '▲', '★', '♦', '🎉', '🏆', '⚽', '🎊', '✨', '💫', '🌟'];
+
+                for (let i = 0; i < 80; i++) {
+                    const piece = document.createElement('span');
+                    piece.className = 'confetti-piece';
+                    piece.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                    piece.style.cssText = `
+                        left: ${Math.random() * 100}vw;
+                        top: -${Math.random() * 40 + 10}px;
+                        font-size: ${Math.random() * 20 + 12}px;
+                        color: ${colors[Math.floor(Math.random() * colors.length)]};
+                        animation-delay: ${Math.random() * 1.5}s;
+                        animation-duration: ${Math.random() * 2 + 2.5}s;
+                    `;
+                    document.body.appendChild(piece);
+                    setTimeout(() => {
+                        if (piece.parentNode) piece.parentNode.removeChild(piece);
+                    }, 4000);
+                }
+            }
+
+            // ==================== SHARE FUNCTIONS ====================
+            window.shareOnFacebook = function() {
+                const teamName = selectedTeam ? selectedTeam.name : 'আমার টিম';
+                const shareText = encodeURIComponent(
+                    `🏆 FIFA World Cup 2026 Prediction Game!\n\nআমি ${teamName} কে support করি!\n\nতোমার টিমের ভাগ্য কী হবে জানতে এখানে খেলো: 😂⚽\n\n#FIFAWorldCup2026 #FunGame #Bangladesh`
+                );
+                const shareURL = encodeURIComponent(window.location.href || 'https://facebook.com');
+                const fbShareURL = `https://www.facebook.com/sharer/sharer.php?u=${shareURL}&quote=${shareText}`;
+                window.open(fbShareURL, '_blank', 'width=600,height=400');
+            };
+
+            window.promptScreenshot = function() {
+                alert(
+                    '📸 Screenshot তোলার জন্য:\n\n📱 Mobile: Volume Down + Power button একসাথে চাপুন\n💻 Desktop: Windows Key + Shift + S চাপুন\n\nতারপর Facebook-এ পোস্ট করে বন্ধুদের tag করুন! 😂'
+                );
+            };
+
+            window.closeResult = closeResult;
+
+            // ==================== EVENT LISTENERS ====================
+            searchInput.addEventListener('input', (e) => {
+                renderTeams(e.target.value);
+            });
+
+            playBtn.addEventListener('click', play);
+
+            resultOverlay.addEventListener('click', function(e) {
+                if (e.target === resultOverlay) {
+                    closeResult();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && resultOverlay.classList.contains('show')) {
+                    closeResult();
+                }
+            });
+
+            // ==================== FLOATING PARTICLES ====================
+            function createParticles() {
+                const container = document.getElementById('particles-container');
+                const particleEmojis = ['⚽', '🏆', '⭐', '🎯', '🥅', '🏟️'];
+                for (let i = 0; i < 15; i++) {
+                    const p = document.createElement('span');
+                    p.className = 'particle';
+                    p.textContent = particleEmojis[Math.floor(Math.random() * particleEmojis.length)];
+                    p.style.cssText = `
+                        left: ${Math.random() * 90}vw;
+                        animation-delay: ${Math.random() * 8}s;
+                        animation-duration: ${Math.random() * 6 + 6}s;
+                        font-size: ${Math.random() * 18 + 14}px;
+                    `;
+                    container.appendChild(p);
+                }
+            }
+
+            // ==================== STARTUP ====================
+            function init() {
+                initPlayCount();
+                renderTeams();
+                createParticles();
+                updatePlayCounterUI();
+
+                if (playCountToday >= MAX_PLAYS) {
+                    playBtn.disabled = true;
+                    playBtn.innerHTML = '<span class="btn-icon">🚫</span> আজকের খেলা শেষ!';
+                }
+            }
+
+            init();
+
+            console.log('🏆 FIFA World Cup 2026 - মজার খেলা রেডি!');
+            console.log('👥 ৪৮ টি দল | আর্জেন্টিনা ও ব্রাজিলের জন্য স্পেশাল চ্যাম্পিয়ন রোস্ট!');
+            console.log('🎮 দিনে ২ বার খেলা | 📸 স্ক্রিনশট ও শেয়ার');
+        })();
+    </script>
+</body>
+</html>
